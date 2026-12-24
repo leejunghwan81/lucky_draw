@@ -6,6 +6,7 @@
 
   const STORAGE_KEY = 'christmas_raffle_state_v1';
   const DEFAULT_TITLE = '크리스마스 행운 추첨';
+  const DEFAULT_SUBTITLE = '';
   const DEFAULT_BG_ID = 'christmas-vintage';
 
   const DEFAULT_PARTICIPANTS = [
@@ -18,11 +19,11 @@
   const BACKGROUND_TEMPLATES = [
     {
       id: 'christmas-vintage',
-      name: '클래식 크리스마스',
-      description: '짙은 녹색 솔잎·트리 일러스트',
+      name: '클래식 그린',
+      description: '짙은 녹색·하단 트리 일러스트',
       baseColor: '#0B2B1C',
       previewGradient: 'linear-gradient(135deg, #13442C 0%, #092115 100%)',
-      imageSrc: './images/christmas-bg.jpg',
+      imageSrc: './images/bg-classic-green.jpg',
       vignette:
         'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(10, 42, 26, 0.72) 0%, rgba(10, 42, 26, 0.25) 68%, rgba(5, 22, 14, 0.35) 100%)',
       panelBg: 'linear-gradient(180deg, rgba(13, 48, 32, 0.92) 0%, rgba(9, 34, 22, 0.94) 100%)',
@@ -31,11 +32,11 @@
     },
     {
       id: 'winter-navy',
-      name: '겨울 밤하늘',
-      description: '네이비 별빛·눈꽃 트리 일러스트',
+      name: '미드나잇 네이비',
+      description: '네이비·하단 눈꽃 트리 일러스트',
       baseColor: '#0B1A33',
       previewGradient: 'linear-gradient(135deg, #17345F 0%, #091529 100%)',
-      imageSrc: './images/bg-winter-navy.jpg',
+      imageSrc: './images/bg-midnight-navy.jpg',
       vignette:
         'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(11, 26, 51, 0.70) 0%, rgba(11, 26, 51, 0.22) 68%, rgba(5, 12, 26, 0.38) 100%)',
       panelBg: 'linear-gradient(180deg, rgba(14, 32, 61, 0.92) 0%, rgba(9, 21, 42, 0.95) 100%)',
@@ -45,10 +46,10 @@
     {
       id: 'royal-burgundy',
       name: '로열 버건디',
-      description: '와인빛 벨벳·골드 오너먼트',
+      description: '와인빛 벨벳·골드 트리 포인트',
       baseColor: '#360B15',
       previewGradient: 'linear-gradient(135deg, #5C1526 0%, #26070F 100%)',
-      imageSrc: './images/bg-royal-burgundy.jpg',
+      imageSrc: './images/bg-burgundy-gala.jpg',
       vignette:
         'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(54, 11, 21, 0.70) 0%, rgba(54, 11, 21, 0.24) 68%, rgba(28, 4, 10, 0.38) 100%)',
       panelBg: 'linear-gradient(180deg, rgba(64, 15, 27, 0.92) 0%, rgba(42, 9, 17, 0.95) 100%)',
@@ -61,7 +62,7 @@
       description: '차콜·샴페인 골드 보케 무대',
       baseColor: '#1A1511',
       previewGradient: 'linear-gradient(135deg, #3A2E21 0%, #14100C 100%)',
-      imageSrc: './images/bg-champagne-gold.jpg',
+      imageSrc: './images/bg-gold-gala.jpg',
       vignette:
         'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(26, 21, 17, 0.72) 0%, rgba(26, 21, 17, 0.24) 68%, rgba(12, 9, 6, 0.40) 100%)',
       panelBg: 'linear-gradient(180deg, rgba(38, 30, 23, 0.92) 0%, rgba(24, 19, 14, 0.95) 100%)',
@@ -637,6 +638,7 @@
   function createDefaultState() {
     return {
       title: DEFAULT_TITLE,
+      subtitle: DEFAULT_SUBTITLE,
       participants: DEFAULT_PARTICIPANTS.slice(),
       backgroundTemplate: DEFAULT_BG_ID,
       manualStop: false,
@@ -681,6 +683,7 @@
       return {
         state: {
           title: typeof p.title === 'string' && p.title.trim() ? p.title.trim() : DEFAULT_TITLE,
+          subtitle: typeof p.subtitle === 'string' ? p.subtitle.trim() : '',
           participants,
           backgroundTemplate: getTemplate(p.backgroundTemplate).id,
           manualStop: Boolean(p.manualStop),
@@ -712,6 +715,7 @@
     bgImage: document.getElementById('bgImage'),
     bgVignette: document.getElementById('bgVignette'),
     fireworksCanvas: document.getElementById('fireworksCanvas'),
+    mainSubtitle: document.getElementById('mainSubtitle'),
     mainTitle: document.getElementById('mainTitle'),
     openSettingsBtn: document.getElementById('openSettingsBtn'),
     slotBezel: document.getElementById('slotBezel'),
@@ -743,6 +747,7 @@
     closeSettingsBtn: document.getElementById('closeSettingsBtn'),
     cancelSettingsBtn: document.getElementById('cancelSettingsBtn'),
     saveSettingsBtn: document.getElementById('saveSettingsBtn'),
+    subtitleInput: document.getElementById('subtitleInput'),
     titleInput: document.getElementById('titleInput'),
     templateGrid: document.getElementById('templateGrid'),
     participantsInput: document.getElementById('participantsInput'),
@@ -950,6 +955,13 @@
     el.winnerPanel.style.background = tpl.panelBg;
     el.giftFrame.className = 'gift-frame ' + (tpl.isClassicGreen ? 'gift-mask' : 'gift-framed');
 
+    if (state.subtitle) {
+      el.mainSubtitle.textContent = state.subtitle;
+      el.mainSubtitle.hidden = false;
+    } else {
+      el.mainSubtitle.textContent = '';
+      el.mainSubtitle.hidden = true;
+    }
     el.mainTitle.textContent = state.title;
     document.title = state.title;
 
@@ -1276,8 +1288,8 @@
   function syncToggleUI() {
     el.toggleManualStop.setAttribute('aria-checked', String(draftManual));
     el.manualModeDesc.textContent = draftManual
-      ? '수동 추첨: 직접 추첨 버튼을 누를 때까지 무제한 회전합니다.'
-      : '자동 추첨: 시작 버튼을 누르면 약 5.2초 후 자동으로 확정됩니다.';
+      ? '수동: 버튼을 누를 때까지 무제한 회전'
+      : '자동: 약 5.2초 후 자동으로 확정';
     el.toggleConfetti.setAttribute('aria-checked', String(draftConfetti));
     el.toggleSound.setAttribute('aria-checked', String(draftSound));
   }
@@ -1304,6 +1316,7 @@
     settingsDirty =
       settingsOpen &&
       (el.titleInput.value.trim() !== state.title ||
+        el.subtitleInput.value.trim() !== state.subtitle ||
         listChanged ||
         el.participantsInput.value !== state.participants.join('\n') ||
         draftBgId !== state.backgroundTemplate ||
@@ -1317,6 +1330,7 @@
   function openSettings() {
     if (phase !== 'idle') return;
     settingsOpen = true;
+    el.subtitleInput.value = state.subtitle;
     el.titleInput.value = state.title;
     el.participantsInput.value = state.participants.join('\n');
     draftBgId = state.backgroundTemplate;
@@ -1355,6 +1369,7 @@
     if (e.target === el.settingsModal) closeSettings();
   });
 
+  el.subtitleInput.addEventListener('input', validateSettingsDraft);
   el.titleInput.addEventListener('input', validateSettingsDraft);
   el.participantsInput.addEventListener('input', validateSettingsDraft);
 
@@ -1379,6 +1394,7 @@
     const { parsed, listChanged, canSave } = validateSettingsDraft();
     if (!canSave) return;
 
+    state.subtitle = el.subtitleInput.value.trim();
     state.title = el.titleInput.value.trim() || DEFAULT_TITLE;
     state.participants = parsed.names;
     state.backgroundTemplate = draftBgId;

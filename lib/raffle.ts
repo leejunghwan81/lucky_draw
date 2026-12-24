@@ -20,11 +20,11 @@ export interface BackgroundTemplate {
 export const BACKGROUND_TEMPLATES: BackgroundTemplate[] = [
   {
     id: 'christmas-vintage',
-    name: '클래식 크리스마스',
-    description: '짙은 녹색 솔잎·트리 일러스트',
+    name: '클래식 그린',
+    description: '짙은 녹색·하단 트리 일러스트',
     baseColor: '#0B2B1C',
     previewGradient: 'linear-gradient(135deg, #13442C 0%, #092115 100%)',
-    imageSrc: '/images/christmas-bg.jpg',
+    imageSrc: '/images/bg-classic-green.jpg',
     vignette:
       'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(10, 42, 26, 0.72) 0%, rgba(10, 42, 26, 0.25) 68%, rgba(5, 22, 14, 0.35) 100%)',
     panelBg: 'linear-gradient(180deg, rgba(13, 48, 32, 0.92) 0%, rgba(9, 34, 22, 0.94) 100%)',
@@ -32,11 +32,11 @@ export const BACKGROUND_TEMPLATES: BackgroundTemplate[] = [
   },
   {
     id: 'winter-navy',
-    name: '겨울 밤하늘',
-    description: '네이비 별빛·눈꽃 트리 일러스트',
+    name: '미드나잇 네이비',
+    description: '네이비·하단 눈꽃 트리 일러스트',
     baseColor: '#0B1A33',
     previewGradient: 'linear-gradient(135deg, #17345F 0%, #091529 100%)',
-    imageSrc: '/images/bg-winter-navy.jpg',
+    imageSrc: '/images/bg-midnight-navy.jpg',
     vignette:
       'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(11, 26, 51, 0.70) 0%, rgba(11, 26, 51, 0.22) 68%, rgba(5, 12, 26, 0.38) 100%)',
     panelBg: 'linear-gradient(180deg, rgba(14, 32, 61, 0.92) 0%, rgba(9, 21, 42, 0.95) 100%)',
@@ -45,10 +45,10 @@ export const BACKGROUND_TEMPLATES: BackgroundTemplate[] = [
   {
     id: 'royal-burgundy',
     name: '로열 버건디',
-    description: '와인빛 벨벳·골드 오너먼트',
+    description: '와인빛 벨벳·골드 트리 포인트',
     baseColor: '#360B15',
     previewGradient: 'linear-gradient(135deg, #5C1526 0%, #26070F 100%)',
-    imageSrc: '/images/bg-royal-burgundy.jpg',
+    imageSrc: '/images/bg-burgundy-gala.jpg',
     vignette:
       'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(54, 11, 21, 0.70) 0%, rgba(54, 11, 21, 0.24) 68%, rgba(28, 4, 10, 0.38) 100%)',
     panelBg: 'linear-gradient(180deg, rgba(64, 15, 27, 0.92) 0%, rgba(42, 9, 17, 0.95) 100%)',
@@ -60,7 +60,7 @@ export const BACKGROUND_TEMPLATES: BackgroundTemplate[] = [
     description: '차콜·샴페인 골드 보케 무대',
     baseColor: '#1A1511',
     previewGradient: 'linear-gradient(135deg, #3A2E21 0%, #14100C 100%)',
-    imageSrc: '/images/bg-champagne-gold.jpg',
+    imageSrc: '/images/bg-gold-gala.jpg',
     vignette:
       'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(26, 21, 17, 0.72) 0%, rgba(26, 21, 17, 0.24) 68%, rgba(12, 9, 6, 0.40) 100%)',
     panelBg: 'linear-gradient(180deg, rgba(38, 30, 23, 0.92) 0%, rgba(24, 19, 14, 0.95) 100%)',
@@ -96,6 +96,7 @@ export interface WinnerRecord {
 
 export interface RaffleSettings {
   title: string;
+  subtitle: string;
   participants: string[];
   backgroundTemplate: BackgroundTemplateId;
   manualStop: boolean;
@@ -110,6 +111,7 @@ export interface RaffleState extends RaffleSettings {
 
 export const STORAGE_KEY = 'christmas_raffle_state_v1';
 export const DEFAULT_TITLE = '크리스마스 행운 추첨';
+export const DEFAULT_SUBTITLE = '';
 
 export const DEFAULT_PARTICIPANTS: string[] = [
   '김민준',
@@ -137,6 +139,7 @@ export const DEFAULT_PARTICIPANTS: string[] = [
 export function createDefaultState(): RaffleState {
   return {
     title: DEFAULT_TITLE,
+    subtitle: DEFAULT_SUBTITLE,
     participants: [...DEFAULT_PARTICIPANTS],
     backgroundTemplate: DEFAULT_BACKGROUND_TEMPLATE,
     manualStop: false,
@@ -317,6 +320,9 @@ export function loadRaffleState(): {
         ? parsed.title.trim()
         : DEFAULT_TITLE;
 
+    const subtitle =
+      typeof parsed.subtitle === 'string' ? parsed.subtitle.trim() : '';
+
     const lastWinner =
       winners.length > 0 ? winners[winners.length - 1].name : null;
 
@@ -329,6 +335,7 @@ export function loadRaffleState(): {
     return {
       state: {
         title,
+        subtitle,
         participants,
         backgroundTemplate,
         manualStop: Boolean(parsed.manualStop),

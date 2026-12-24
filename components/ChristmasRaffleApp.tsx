@@ -377,10 +377,12 @@ export default function ChristmasRaffleApp() {
             </button>
           </div>
 
-          {/* Center Golden Italic Merry Christmas */}
-          <p className="merry-christmas-text text-xl sm:text-2xl lg:text-[2rem] font-bold italic tracking-wide leading-tight select-none pr-12 pl-12 sm:px-20 text-center">
-            Merry Christmas
-          </p>
+          {/* Optional Golden Italic Subtitle */}
+          {state.subtitle && (
+            <p className="merry-christmas-text text-xl sm:text-2xl lg:text-[2rem] font-bold italic tracking-wide leading-tight select-none pr-12 pl-12 sm:px-20 text-center">
+              {state.subtitle}
+            </p>
+          )}
 
           {/* Large Custom Raffle Title */}
           <h1
@@ -474,6 +476,7 @@ export default function ChristmasRaffleApp() {
         open={settingsOpen}
         currentSettings={{
           title: state.title,
+          subtitle: state.subtitle,
           participants: state.participants,
           backgroundTemplate: state.backgroundTemplate,
           manualStop: state.manualStop,
