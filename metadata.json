@@ -1,0 +1,6 @@
+{
+  "name": "크리스마스 행운 추첨",
+  "description": "학교 및 단체 행사에서 대형 스크린에 띄워 사용할 수 있는 슬롯머신 방식의 크리스마스 랜덤 추첨 웹사이트입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

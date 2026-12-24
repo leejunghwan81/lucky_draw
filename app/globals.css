@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-nanum-gothic), "Nanum Gothic", "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+  --font-display-italic: var(--font-merry-script), "Playfair Display", Georgia,
+    serif;
+}
+
+:root {
+  --bg-forest: #0b2b1c;
+  --bg-forest-deep: #071f14;
+  --ivory: #faf3e3;
+  --ivory-deep: #e6d7b8;
+  --crimson-bright: #c81f2b;
+  --crimson-mid: #99131d;
+  --crimson-dark: #5e0910;
+  --gold-light: #fff0b3;
+  --gold-mid: #e6b245;
+  --gold-deep: #a97313;
+}
+
+/* Marquee bulb animations: 3.6s total cycle, alternating every 1.8s. Never completely off. */
+@keyframes marquee-glow-odd {
+  0%,
+  100% {
+    background: radial-gradient(
+      circle at 35% 32%,
+      #fffef0 0%,
+      #ffe46b 38%,
+      #f2a918 78%,
+      #a86400 100%
+    );
+    box-shadow:
+      0 0 8px 2px rgba(255, 224, 102, 0.92),
+      0 0 18px 5px rgba(255, 190, 50, 0.52),
+      inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  50% {
+    background: radial-gradient(
+      circle at 35% 32%,
+      #f6dc8d 0%,
+      #c69332 45%,
+      #7c5412 85%,
+      #4c3208 100%
+    );
+    box-shadow:
+      0 0 3px 0px rgba(240, 185, 70, 0.3),
+      inset 0 1px 2px rgba(255, 240, 190, 0.35);
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes marquee-glow-even {
+  0%,
+  100% {
+    background: radial-gradient(
+      circle at 35% 32%,
+      #f6dc8d 0%,
+      #c69332 45%,
+      #7c5412 85%,
+      #4c3208 100%
+    );
+    box-shadow:
+      0 0 3px 0px rgba(240, 185, 70, 0.3),
+      inset 0 1px 2px rgba(255, 240, 190, 0.35);
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  50% {
+    background: radial-gradient(
+      circle at 35% 32%,
+      #fffef0 0%,
+      #ffe46b 38%,
+      #f2a918 78%,
+      #a86400 100%
+    );
+    box-shadow:
+      0 0 8px 2px rgba(255, 224, 102, 0.92),
+      0 0 18px 5px rgba(255, 190, 50, 0.52),
+      inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.marquee-bulb {
+  border-radius: 9999px;
+  border: 1px solid rgba(94, 48, 4, 0.7);
+  will-change: opacity, transform;
+}
+
+.marquee-bulb-odd {
+  animation: marquee-glow-odd 3.6s ease-in-out infinite;
+}
+
+.marquee-bulb-even {
+  animation: marquee-glow-even 3.6s ease-in-out infinite;
+}
+
+.marquee-bulb-fast.marquee-bulb-odd {
+  animation: marquee-glow-odd 0.7s ease-in-out infinite;
+}
+
+.marquee-bulb-fast.marquee-bulb-even {
+  animation: marquee-glow-even 0.7s ease-in-out infinite;
+}
+
+/* 3D Red Bezel for Slot Machine */
+.slot-bezel {
+  background: linear-gradient(
+    180deg,
+    #d62835 0%,
+    #b51724 14%,
+    #8f0f19 52%,
+    #a81622 86%,
+    #5c080f 100%
+  );
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.55),
+    0 8px 18px rgba(0, 0, 0, 0.4),
+    inset 0 3px 2px rgba(255, 175, 175, 0.55),
+    inset 0 -6px 10px rgba(40, 2, 6, 0.75),
+    inset 3px 0 6px rgba(255, 140, 140, 0.25),
+    inset -3px 0 6px rgba(40, 2, 6, 0.55);
+}
+
+/* Gold trim inner ring inside bezel */
+.slot-gold-trim {
+  background: linear-gradient(
+    180deg,
+    #f5d784 0%,
+    #c69128 35%,
+    #7f530b 70%,
+    #d4a238 100%
+  );
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 248, 210, 0.8),
+    inset 0 -2px 3px rgba(55, 32, 0, 0.7);
+}
+
+/* Cylindrical Ivory Drum */
+.slot-drum-surface {
+  background: linear-gradient(
+    180deg,
+    #b8a382 0%,
+    #dfd0b4 13%,
+    #f7eedc 34%,
+    #fffaf0 50%,
+    #f7eedc 66%,
+    #dfd0b4 87%,
+    #b8a382 100%
+  );
+  box-shadow:
+    inset 0 18px 26px rgba(58, 36, 12, 0.45),
+    inset 0 -18px 26px rgba(58, 36, 12, 0.45),
+    inset 8px 0 14px rgba(80, 50, 18, 0.14),
+    inset -8px 0 14px rgba(80, 50, 18, 0.14);
+}
+
+/* Subtle glossy glass highlight across middle band */
+.slot-center-band {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 252, 242, 0.08) 48%,
+    rgba(190, 155, 95, 0.1) 100%
+  );
+  border-top: 2px solid rgba(182, 134, 44, 0.48);
+  border-bottom: 2px solid rgba(182, 134, 44, 0.48);
+  box-shadow:
+    0 2px 10px rgba(90, 52, 10, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Golden Merry Christmas typography */
+.merry-christmas-text {
+  font-family: var(--font-display-italic);
+  background: linear-gradient(
+    180deg,
+    #fff3c4 0%,
+    #f2cb67 38%,
+    #c99124 72%,
+    #f5d782 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55));
+}
+
+/* Luxurious Gold CTA Button */
+.btn-gold {
+  background: linear-gradient(
+    180deg,
+    #fff2ba 0%,
+    #f5cb5c 18%,
+    #e0a426 62%,
+    #b7790c 100%
+  );
+  color: #2f1800;
+  border: 2px solid #ffe8a1;
+  box-shadow:
+    0 6px 0 #7b4e05,
+    0 12px 28px rgba(0, 0, 0, 0.48),
+    0 0 24px rgba(242, 191, 69, 0.25),
+    inset 0 2px 2px rgba(255, 255, 255, 0.78);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    0 6px 0 #7b4e05,
+    0 14px 32px rgba(0, 0, 0, 0.55),
+    0 0 32px rgba(255, 210, 88, 0.42),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #7b4e05,
+    0 5px 14px rgba(0, 0, 0, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+.btn-gold:disabled {
+  background: linear-gradient(180deg, #9f9888 0%, #7a7365 100%);
+  color: #2b2720;
+  border-color: #b7b0a0;
+  box-shadow: 0 4px 0 #4d483f, 0 8px 18px rgba(0, 0, 0, 0.35);
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+/* Red Stop/Draw button variant for manual stop mode */
+.btn-crimson {
+  background: linear-gradient(
+    180deg,
+    #ff7c7c 0%,
+    #df2935 22%,
+    #b11320 72%,
+    #7f0a14 100%
+  );
+  color: #fff8ee;
+  border: 2px solid #ffb3a8;
+  box-shadow:
+    0 6px 0 #55070e,
+    0 12px 28px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(223, 41, 53, 0.42),
+    inset 0 2px 2px rgba(255, 225, 220, 0.65);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.btn-crimson:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.btn-crimson:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #55070e,
+    0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* Right Winner Panel */
+.winner-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 48, 32, 0.92) 0%,
+    rgba(9, 34, 22, 0.94) 100%
+  );
+  border: 1.5px solid rgba(226, 180, 76, 0.45);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 232, 168, 0.22);
+}
+
+/* Subtle custom scrollbar for winner list */
+.holiday-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+.holiday-scroll::-webkit-scrollbar-track {
+  background: rgba(6, 22, 14, 0.45);
+  border-radius: 999px;
+}
+.holiday-scroll::-webkit-scrollbar-thumb {
+  background: rgba(224, 174, 70, 0.48);
+  border-radius: 999px;
+}
+.holiday-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 198, 96, 0.72);
+}
+
+@keyframes winner-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  55% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-winner-pop {
+  animation: winner-pop 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-bulb-odd,
+  .marquee-bulb-even,
+  .marquee-bulb-fast.marquee-bulb-odd,
+  .marquee-bulb-fast.marquee-bulb-even {
+    animation: none;
+    opacity: 0.95;
+  }
+  .animate-winner-pop {
+    animation: none;
+  }
+}
