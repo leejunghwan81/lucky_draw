@@ -19,6 +19,7 @@ import { RaffleAudioEngine } from '@/lib/audio';
 import { FireworksController } from '@/lib/confetti';
 import {
   createDefaultState,
+  getBackgroundTemplate,
   getRemainingParticipants,
   loadRaffleState,
   saveRaffleState,
@@ -310,13 +311,29 @@ export default function ChristmasRaffleApp() {
     buttonLabel = state.winners.length === 0 ? '추첨 시작' : '다음 추첨';
   }
 
+  const activeTemplate = useMemo(
+    () => getBackgroundTemplate(state.backgroundTemplate),
+    [state.backgroundTemplate]
+  );
+
+  const isClassicGreen =
+    activeTemplate.id === 'christmas-vintage' ||
+    activeTemplate.id === 'simple-forest';
+
   return (
-    <div className="relative min-h-dvh lg:h-dvh w-full overflow-x-hidden lg:overflow-hidden bg-[#0B2B1C] text-[#FAF3E3]">
-      {/* Fixed Vintage Christmas Illustration Background */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0B2B1C]">
-        {!bgFailed && (
+    <div
+      className="relative min-h-dvh lg:h-dvh w-full overflow-x-hidden lg:overflow-hidden text-[#FAF3E3] transition-colors duration-300"
+      style={{ backgroundColor: activeTemplate.baseColor }}
+    >
+      {/* Fixed Stage Background (Template Illustration or Clean Gradient) */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-colors duration-300"
+        style={{ background: activeTemplate.previewGradient }}
+      >
+        {activeTemplate.imageSrc && !bgFailed && (
           <Image
-            src="/images/christmas-bg.jpg"
+            key={activeTemplate.imageSrc}
+            src={activeTemplate.imageSrc}
             alt=""
             aria-hidden="true"
             fill
@@ -327,14 +344,11 @@ export default function ChristmasRaffleApp() {
             className="object-cover object-center opacity-100"
           />
         )}
-        {/* Gentle dark green center vignette so slot machine & text have high legibility */}
+        {/* Measured center vignette so slot machine & text remain ultra-legible */}
         <div
           aria-hidden="true"
           className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(10, 42, 26, 0.72) 0%, rgba(10, 42, 26, 0.25) 68%, rgba(5, 22, 14, 0.35) 100%)',
-          }}
+          style={{ background: activeTemplate.vignette }}
         />
       </div>
 
@@ -447,6 +461,9 @@ export default function ChristmasRaffleApp() {
               winners={state.winners}
               isBusy={isDrawing}
               onRequestReset={() => setResetOpen(true)}
+              panelBg={activeTemplate.panelBg}
+              panelRowBg={activeTemplate.panelRowBg}
+              isClassicGreen={isClassicGreen}
             />
           </div>
         </main>
@@ -458,12 +475,16 @@ export default function ChristmasRaffleApp() {
         currentSettings={{
           title: state.title,
           participants: state.participants,
+          backgroundTemplate: state.backgroundTemplate,
           manualStop: state.manualStop,
           confettiEnabled: state.confettiEnabled,
           soundEnabled: state.soundEnabled,
         }}
         hasWinners={state.winners.length > 0}
-        onSave={handleSaveSettings}
+        onSave={(nextSettings, listChanged) => {
+          setBgFailed(false);
+          handleSaveSettings(nextSettings, listChanged);
+        }}
         onClose={handleCloseSettings}
         onDirtyChange={setSettingsDirty}
       />

@@ -4,8 +4,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Check, X } from 'lucide-react';
 import {
   areParticipantListsEqual,
+  BACKGROUND_TEMPLATES,
   DEFAULT_TITLE,
   parseParticipants,
+  type BackgroundTemplateId,
   type RaffleSettings,
 } from '@/lib/raffle';
 
@@ -77,6 +79,8 @@ function SettingsModalContent({
   const [rawNames, setRawNames] = useState(() =>
     currentSettings.participants.join('\n')
   );
+  const [backgroundTemplate, setBackgroundTemplate] =
+    useState<BackgroundTemplateId>(currentSettings.backgroundTemplate);
   const [manualStop, setManualStop] = useState(currentSettings.manualStop);
   const [confettiEnabled, setConfettiEnabled] = useState(
     currentSettings.confettiEnabled
@@ -97,14 +101,16 @@ function SettingsModalContent({
     const titleDirty = title.trim() !== currentSettings.title;
     const listDirty =
       listChanged || rawNames !== currentSettings.participants.join('\n');
+    const bgDirty = backgroundTemplate !== currentSettings.backgroundTemplate;
     const toggleDirty =
       manualStop !== currentSettings.manualStop ||
       confettiEnabled !== currentSettings.confettiEnabled ||
       soundEnabled !== currentSettings.soundEnabled;
-    return titleDirty || listDirty || toggleDirty;
+    return titleDirty || listDirty || bgDirty || toggleDirty;
   }, [
     title,
     rawNames,
+    backgroundTemplate,
     manualStop,
     confettiEnabled,
     soundEnabled,
@@ -143,6 +149,7 @@ function SettingsModalContent({
       {
         title: normalizedTitle,
         participants: parsed.names,
+        backgroundTemplate,
         manualStop,
         confettiEnabled,
         soundEnabled,
@@ -204,6 +211,63 @@ function SettingsModalContent({
               maxLength={40}
               className="w-full rounded-xl border border-[#E6B856]/35 bg-[#072115] px-4 py-3 text-base text-[#FFF7E2] placeholder:text-[#8FB09C]/60 focus:border-[#F4C95D] focus:outline-none focus:ring-2 focus:ring-[#F4C95D]/40"
             />
+          </div>
+
+          {/* 배경 스타일 템플릿 */}
+          <div>
+            <span className="mb-2 block text-sm sm:text-base font-bold text-[#FFF6DE]">
+              배경 스타일
+            </span>
+            <p className="mb-2.5 text-xs sm:text-sm text-[#C9DDD0]/85 leading-relaxed">
+              행사 분위기에 맞는 배경 템플릿을 선택하세요. 배경만 변경하면 기존
+              당첨 기록은 그대로 유지됩니다.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              {BACKGROUND_TEMPLATES.map((tpl) => {
+                const isSelected = backgroundTemplate === tpl.id;
+                return (
+                  <button
+                    key={tpl.id}
+                    type="button"
+                    onClick={() => setBackgroundTemplate(tpl.id)}
+                    aria-pressed={isSelected}
+                    className={`group relative flex flex-col overflow-hidden rounded-xl border text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C95D] ${
+                      isSelected
+                        ? 'border-[#F4C95D] ring-1 ring-[#F4C95D]/70 shadow-[0_6px_16px_rgba(0,0,0,0.45)]'
+                        : 'border-[#E6B856]/25 hover:border-[#E6B856]/60'
+                    }`}
+                  >
+                    <div
+                      className="relative h-14 w-full overflow-hidden"
+                      style={{ background: tpl.previewGradient }}
+                    >
+                      {tpl.imageSrc && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={tpl.imageSrc}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-full w-full object-cover object-center transition-transform duration-200 group-hover:scale-105"
+                        />
+                      )}
+                      {isSelected && (
+                        <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#F4C95D] text-[#2F1800] shadow-sm">
+                          <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
+                        </span>
+                      )}
+                    </div>
+                    <div className="bg-[#072115]/95 px-2.5 py-2">
+                      <p className="text-xs font-extrabold text-[#FFF6DE] truncate">
+                        {tpl.name}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#B9CEC1]/80 truncate">
+                        {tpl.description}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* 6-2. 추첨 대상 명단 */}

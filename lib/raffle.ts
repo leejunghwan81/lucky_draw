@@ -1,3 +1,93 @@
+export type BackgroundTemplateId =
+  | 'christmas-vintage'
+  | 'winter-navy'
+  | 'royal-burgundy'
+  | 'champagne-gold'
+  | 'simple-forest';
+
+export interface BackgroundTemplate {
+  id: BackgroundTemplateId;
+  name: string;
+  description: string;
+  baseColor: string;
+  previewGradient: string;
+  imageSrc: string | null;
+  vignette: string;
+  panelBg: string;
+  panelRowBg: string;
+}
+
+export const BACKGROUND_TEMPLATES: BackgroundTemplate[] = [
+  {
+    id: 'christmas-vintage',
+    name: '클래식 크리스마스',
+    description: '짙은 녹색 솔잎·트리 일러스트',
+    baseColor: '#0B2B1C',
+    previewGradient: 'linear-gradient(135deg, #13442C 0%, #092115 100%)',
+    imageSrc: '/images/christmas-bg.jpg',
+    vignette:
+      'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(10, 42, 26, 0.72) 0%, rgba(10, 42, 26, 0.25) 68%, rgba(5, 22, 14, 0.35) 100%)',
+    panelBg: 'linear-gradient(180deg, rgba(13, 48, 32, 0.92) 0%, rgba(9, 34, 22, 0.94) 100%)',
+    panelRowBg: 'rgba(8, 34, 22, 0.65)',
+  },
+  {
+    id: 'winter-navy',
+    name: '겨울 밤하늘',
+    description: '네이비 별빛·눈꽃 트리 일러스트',
+    baseColor: '#0B1A33',
+    previewGradient: 'linear-gradient(135deg, #17345F 0%, #091529 100%)',
+    imageSrc: '/images/bg-winter-navy.jpg',
+    vignette:
+      'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(11, 26, 51, 0.70) 0%, rgba(11, 26, 51, 0.22) 68%, rgba(5, 12, 26, 0.38) 100%)',
+    panelBg: 'linear-gradient(180deg, rgba(14, 32, 61, 0.92) 0%, rgba(9, 21, 42, 0.95) 100%)',
+    panelRowBg: 'rgba(7, 17, 36, 0.65)',
+  },
+  {
+    id: 'royal-burgundy',
+    name: '로열 버건디',
+    description: '와인빛 벨벳·골드 오너먼트',
+    baseColor: '#360B15',
+    previewGradient: 'linear-gradient(135deg, #5C1526 0%, #26070F 100%)',
+    imageSrc: '/images/bg-royal-burgundy.jpg',
+    vignette:
+      'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(54, 11, 21, 0.70) 0%, rgba(54, 11, 21, 0.24) 68%, rgba(28, 4, 10, 0.38) 100%)',
+    panelBg: 'linear-gradient(180deg, rgba(64, 15, 27, 0.92) 0%, rgba(42, 9, 17, 0.95) 100%)',
+    panelRowBg: 'rgba(34, 6, 13, 0.65)',
+  },
+  {
+    id: 'champagne-gold',
+    name: '골드 갈라',
+    description: '차콜·샴페인 골드 보케 무대',
+    baseColor: '#1A1511',
+    previewGradient: 'linear-gradient(135deg, #3A2E21 0%, #14100C 100%)',
+    imageSrc: '/images/bg-champagne-gold.jpg',
+    vignette:
+      'radial-gradient(ellipse 64% 62% at 50% 54%, rgba(26, 21, 17, 0.72) 0%, rgba(26, 21, 17, 0.24) 68%, rgba(12, 9, 6, 0.40) 100%)',
+    panelBg: 'linear-gradient(180deg, rgba(38, 30, 23, 0.92) 0%, rgba(24, 19, 14, 0.95) 100%)',
+    panelRowBg: 'rgba(18, 14, 10, 0.68)',
+  },
+  {
+    id: 'simple-forest',
+    name: '심플 딥그린',
+    description: '일러스트 없는 깔끔한 단색 배경',
+    baseColor: '#0B2B1C',
+    previewGradient: 'radial-gradient(circle at 50% 35%, #164C32 0%, #092116 100%)',
+    imageSrc: null,
+    vignette:
+      'radial-gradient(ellipse 75% 70% at 50% 30%, rgba(25, 86, 56, 0.48) 0%, rgba(11, 43, 28, 0.15) 60%, rgba(5, 22, 14, 0.55) 100%)',
+    panelBg: 'linear-gradient(180deg, rgba(13, 48, 32, 0.94) 0%, rgba(9, 34, 22, 0.96) 100%)',
+    panelRowBg: 'rgba(8, 34, 22, 0.65)',
+  },
+];
+
+export const DEFAULT_BACKGROUND_TEMPLATE: BackgroundTemplateId = 'christmas-vintage';
+
+export function getBackgroundTemplate(id: string | undefined): BackgroundTemplate {
+  return (
+    BACKGROUND_TEMPLATES.find((t) => t.id === id) ?? BACKGROUND_TEMPLATES[0]
+  );
+}
+
 export interface WinnerRecord {
   order: number;
   name: string;
@@ -7,6 +97,7 @@ export interface WinnerRecord {
 export interface RaffleSettings {
   title: string;
   participants: string[];
+  backgroundTemplate: BackgroundTemplateId;
   manualStop: boolean;
   confettiEnabled: boolean;
   soundEnabled: boolean;
@@ -47,6 +138,7 @@ export function createDefaultState(): RaffleState {
   return {
     title: DEFAULT_TITLE,
     participants: [...DEFAULT_PARTICIPANTS],
+    backgroundTemplate: DEFAULT_BACKGROUND_TEMPLATE,
     manualStop: false,
     confettiEnabled: true,
     soundEnabled: true,
@@ -228,10 +320,17 @@ export function loadRaffleState(): {
     const lastWinner =
       winners.length > 0 ? winners[winners.length - 1].name : null;
 
+    const backgroundTemplate = getBackgroundTemplate(
+      typeof parsed.backgroundTemplate === 'string'
+        ? parsed.backgroundTemplate
+        : undefined
+    ).id;
+
     return {
       state: {
         title,
         participants,
+        backgroundTemplate,
         manualStop: Boolean(parsed.manualStop),
         confettiEnabled:
           typeof parsed.confettiEnabled === 'boolean'

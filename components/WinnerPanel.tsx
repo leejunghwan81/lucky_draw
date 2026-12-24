@@ -9,12 +9,18 @@ interface WinnerPanelProps {
   winners: WinnerRecord[];
   isBusy: boolean;
   onRequestReset: () => void;
+  panelBg?: string;
+  panelRowBg?: string;
+  isClassicGreen?: boolean;
 }
 
 export default function WinnerPanel({
   winners,
   isBusy,
   onRequestReset,
+  panelBg,
+  panelRowBg,
+  isClassicGreen = true,
 }: WinnerPanelProps) {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [imgFailed, setImgFailed] = useState(false);
@@ -33,7 +39,10 @@ export default function WinnerPanel({
   }, [winners.length]);
 
   return (
-    <aside className="winner-panel flex flex-col rounded-[24px] p-5 sm:p-6 h-full min-h-[340px] lg:min-h-0">
+    <aside
+      className="winner-panel flex flex-col rounded-[24px] p-5 sm:p-6 h-full min-h-[340px] lg:min-h-0"
+      style={panelBg ? { background: panelBg } : undefined}
+    >
       {/* Header: Trophy + Title + Winner count */}
       <div className="flex items-center justify-between gap-3 border-b border-[#E6B856]/25 pb-3.5 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -58,7 +67,11 @@ export default function WinnerPanel({
         {winners.length === 0 ? (
           <div className="flex h-full min-h-[210px] flex-col items-center justify-center text-center px-3 py-4">
             {!imgFailed ? (
-              <div className="relative mb-3 w-36 h-36 sm:w-40 sm:h-40 overflow-hidden rounded-2xl">
+              <div
+                className={`relative mb-3 w-36 h-36 sm:w-40 sm:h-40 overflow-hidden rounded-2xl ${
+                  isClassicGreen ? '' : 'border border-[#E6B856]/30 shadow-lg'
+                }`}
+              >
                 <Image
                   src="/images/christmas-gift.jpg"
                   alt="크리스마스 선물상자 일러스트"
@@ -67,12 +80,16 @@ export default function WinnerPanel({
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
                   className="object-cover"
-                  style={{
-                    maskImage:
-                      'radial-gradient(circle, black 55%, transparent 98%)',
-                    WebkitMaskImage:
-                      'radial-gradient(circle, black 55%, transparent 98%)',
-                  }}
+                  style={
+                    isClassicGreen
+                      ? {
+                          maskImage:
+                            'radial-gradient(circle, black 55%, transparent 98%)',
+                          WebkitMaskImage:
+                            'radial-gradient(circle, black 55%, transparent 98%)',
+                        }
+                      : undefined
+                  }
                 />
               </div>
             ) : (
@@ -86,7 +103,7 @@ export default function WinnerPanel({
             <p className="text-base sm:text-lg font-bold text-[#FAF2DE]">
               아직 당첨자가 없습니다
             </p>
-            <p className="mt-1.5 text-sm text-[#CDE0D3]/85 leading-relaxed">
+            <p className="mt-1.5 text-sm text-[#E5E8E3]/80 leading-relaxed">
               추첨 버튼을 눌러 행운의 주인공을 뽑아보세요.
             </p>
           </div>
@@ -100,8 +117,13 @@ export default function WinnerPanel({
                   className={`flex items-center gap-3.5 rounded-xl px-4 py-3 transition-colors ${
                     isLatest
                       ? 'bg-[#C81F2B]/32 border border-[#F4C95D]/65 shadow-[0_4px_14px_rgba(0,0,0,0.28)]'
-                      : 'bg-[#082216]/65 border border-[#E6B856]/18'
+                      : 'border border-[#E6B856]/18'
                   }`}
+                  style={
+                    !isLatest
+                      ? { backgroundColor: panelRowBg ?? 'rgba(8, 34, 22, 0.65)' }
+                      : undefined
+                  }
                 >
                   <span
                     className={`flex h-8 min-w-[2.1rem] shrink-0 items-center justify-center rounded-lg px-1.5 text-sm font-extrabold tabular-nums ${
